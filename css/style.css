@@ -138,20 +138,22 @@ h3 { font-family: var(--sans); font-size: 1rem; line-height: 1.35; font-weight: 
   pointer-events: none;
 }
 .hero-grid { position: relative; display: grid; }
-.hero-copy { padding-top: 30px; }
+.hero-copy { position: relative; z-index: 1; padding-top: 30px; }
 .crm-line { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: .78rem; font-weight: 600; color: var(--bronze-600); }
 .crm-line span { padding: 5px 12px; border: 1px solid rgba(166, 125, 76, .5); border-radius: 999px; background: rgba(255, 255, 255, .55); }
 .hero h1 { margin-bottom: 18px; }
 .hero-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
 .hero-actions .btn-ghost { display: none; }
 
-.hero-visual { position: relative; margin: 14px calc(var(--gutter) * -1) 0; height: min(122vw, 560px); overflow: hidden; }
-.hero-visual::before {
-  content: ""; position: absolute; left: 50%; bottom: -58%; width: 150%; aspect-ratio: 1; transform: translateX(-50%);
-  border-radius: 50%; background: radial-gradient(circle at 50% 30%, var(--navy-600), var(--navy-800) 55%, var(--navy-900));
+.hero-visual { position: relative; margin: 14px calc(var(--gutter) * -1) 0; height: min(122vw, 560px); clip-path: inset(-60px -40px 0 -40px); }
+.hero-visual::before, .hero-visual::after { /* arco atrás da foto, mesma forma das molduras do site */
+  content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  border-radius: 999px 999px 0 0;
 }
+.hero-visual::before { height: 72%; aspect-ratio: .96; background: linear-gradient(180deg, var(--navy-600), var(--navy-800) 60%, var(--navy-900)); }
+.hero-visual::after { height: 79%; aspect-ratio: .9; border: 1.5px solid var(--bronze); border-bottom: 0; opacity: .75; }
 .hero-visual img {
-  position: absolute; left: 50%; bottom: 0; height: 98%; width: auto; max-width: none;
+  position: absolute; z-index: 1; left: 50%; bottom: 0; height: 90%; width: auto; max-width: none;
   transform: translateX(-50%);
   animation: rise .9s var(--ease) both;
 }
@@ -342,8 +344,7 @@ h3 { font-family: var(--sans); font-size: 1rem; line-height: 1.35; font-weight: 
   .hero-grid { grid-template-columns: 1.05fr .95fr; align-items: end; column-gap: 40px; min-height: 640px; }
   .hero-copy { padding: 0 0 96px; }
   .hero-visual { margin: 0; height: 640px; }
-  .hero-visual::before { bottom: -40%; width: 128%; }
-  .hero-visual img { height: 100%; }
+  .hero-visual img { height: 92%; }
   .marquee { padding: 16px 0; }
   .marquee-track span { font-size: 1.5rem; }
 
